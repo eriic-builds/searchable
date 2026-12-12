@@ -1,0 +1,26 @@
+**/node_modules
+.git
+.github
+**/dist
+**/.vite
+**/*.log
+**/*.tsbuildinfo
+.env
+.env.*
+packages/pgvector/.build
+gtm/out
+.DS_Store
+# Secrets and local state anywhere in the tree (audit 6.2 #11): nested .env files,
+# Worker dev secrets and wrangler state never go into an image.
+**/.env
+**/.env.*
+!**/.env.example
+**/.dev.vars
+**/.dev.vars*
+**/.wrangler
+**/*.pem
+**/*.key
+**/connect.env
+# The broker is its own Worker; the image needs only its public values.
+connect-broker/*
+!connect-broker/public.json
